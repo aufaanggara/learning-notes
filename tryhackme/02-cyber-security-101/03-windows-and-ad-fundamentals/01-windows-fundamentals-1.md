@@ -1,5 +1,4 @@
 # Windows Fundamentals 1 — Resume Materi
-**TryHackMe | 15 Mei 2026**
 
 ---
 
@@ -84,11 +83,11 @@ Terletak di pojok kanan bawah. Menampilkan jam, tanggal, dan ikon sistem seperti
 
 ### 3.1 Evolusi File System
 
-| File System | Keterangan |
-|---|---|
+| File System | Keterangan                                                                 |
+| ----------- | -------------------------------------------------------------------------- |
 | FAT16/FAT32 | File Allocation Table — file system lama, masih dipakai di USB dan MicroSD |
-| HPFS | High Performance File System — pendahulu NTFS |
-| NTFS | New Technology File System — standar Windows modern |
+| HPFS        | High Performance File System — pendahulu NTFS                              |
+| NTFS        | New Technology File System — standar Windows modern                        |
 
 FAT masih umum ditemukan di perangkat portabel, tetapi secara tradisional tidak digunakan di PC, laptop, atau server Windows.
 
@@ -109,14 +108,14 @@ Cara cek file system yang digunakan: klik kanan drive C → Properties.
 
 Pada volume NTFS, permission bisa diatur untuk memberikan atau menolak akses ke file dan folder.
 
-| Permission | Untuk Folder | Untuk File |
-|---|---|---|
-| Read | Lihat dan list isi folder | Lihat/akses isi file |
-| Write | Tambah file dan subfolder | Tulis ke file |
-| Read & Execute | Lihat+list+eksekusi; diwariskan file & folder | Lihat+akses+eksekusi file |
-| List Folder Contents | Lihat+list+eksekusi; hanya diwariskan folder | N/A |
-| Modify | Baca+tulis+hapus folder | Baca+tulis+hapus file |
-| Full Control | Baca+tulis+ubah+hapus semua | Baca+tulis+ubah+hapus file |
+| Permission           | Untuk Folder                                  | Untuk File                 |
+| -------------------- | --------------------------------------------- | -------------------------- |
+| Read                 | Lihat dan list isi folder                     | Lihat/akses isi file       |
+| Write                | Tambah file dan subfolder                     | Tulis ke file              |
+| Read & Execute       | Lihat+list+eksekusi; diwariskan file & folder | Lihat+akses+eksekusi file  |
+| List Folder Contents | Lihat+list+eksekusi; hanya diwariskan folder  | N/A                        |
+| Modify               | Baca+tulis+hapus folder                       | Baca+tulis+hapus file      |
+| Full Control         | Baca+tulis+ubah+hapus semua                   | Baca+tulis+ubah+hapus file |
 
 **Cara melihat permission file/folder:**
 
@@ -277,13 +276,13 @@ Tampilan minimal — hanya menampilkan app yang sedang terbuka. Terdapat tombol 
 **More Details View**
 Klik "More details" untuk tampilan lengkap. Terdiri dari tab-tab berikut:
 
-| Tab | Fungsi |
-|---|---|
-| Processes | Daftar Apps dan Background Processes beserta penggunaan CPU dan Memory |
-| Performance | Grafik real-time penggunaan CPU, RAM, Disk, dan Network |
-| Users | Siapa saja yang login dan berapa resource yang mereka gunakan |
-| Details | Informasi teknis tiap proses: PID, status, username |
-| Services | Daftar Windows services yang sedang berjalan |
+| Tab         | Fungsi                                                                 |
+| ----------- | ---------------------------------------------------------------------- |
+| Processes   | Daftar Apps dan Background Processes beserta penggunaan CPU dan Memory |
+| Performance | Grafik real-time penggunaan CPU, RAM, Disk, dan Network                |
+| Users       | Siapa saja yang login dan berapa resource yang mereka gunakan          |
+| Details     | Informasi teknis tiap proses: PID, status, username                    |
+| Services    | Daftar Windows services yang sedang berjalan                           |
 
 ---
 

@@ -1,6 +1,4 @@
 # Resume Materi — Networking: Packets, Frames & Protocols
-**TryHackMe | Pre-Security Path**
-**Tanggal: 01 September 2026**
 
 ---
 
@@ -26,12 +24,12 @@ Data tidak dikirim sekaligus dalam satu blok besar, melainkan dipecah menjadi po
 
 ### 1.4 IP Packet Headers
 
-| Header | Fungsi |
-|---|---|
-| **Time to Live (TTL)** | Timer kedaluwarsa packet — mencegah packet menyumbat jaringan jika tidak pernah sampai tujuan |
-| **Checksum** | Nilai kalkulasi matematika untuk verifikasi integritas data — jika nilainya berbeda dari yang diharapkan, data dianggap corrupt |
-| **Source Address** | IP address pengirim, agar data tahu ke mana harus kembali |
-| **Destination Address** | IP address penerima, agar data tahu ke mana harus pergi |
+| Header                  | Fungsi                                                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Time to Live (TTL)**  | Timer kedaluwarsa packet — mencegah packet menyumbat jaringan jika tidak pernah sampai tujuan                                   |
+| **Checksum**            | Nilai kalkulasi matematika untuk verifikasi integritas data — jika nilainya berbeda dari yang diharapkan, data dianggap corrupt |
+| **Source Address**      | IP address pengirim, agar data tahu ke mana harus kembali                                                                       |
+| **Destination Address** | IP address penerima, agar data tahu ke mana harus pergi                                                                         |
 
 ---
 
@@ -52,25 +50,25 @@ Informasi ditambahkan ke setiap layer saat packet melewatinya (encapsulation), d
 
 ### 2.2 Kelebihan dan Kekurangan TCP
 
-| Kelebihan | Kekurangan |
-|---|---|
-| Menjamin integritas data | Membutuhkan koneksi yang andal — jika satu chunk gagal, seluruh chunk harus dikirim ulang |
-| Mampu sinkronisasi dua perangkat agar tidak saling flood data dalam urutan salah | Koneksi lambat menyebabkan bottleneck karena koneksi direservasi terus-menerus |
-| Melakukan banyak proses untuk menjamin reliability | Jauh lebih lambat dari UDP karena komputasi yang lebih berat |
+| Kelebihan                                                                        | Kekurangan                                                                                |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Menjamin integritas data                                                         | Membutuhkan koneksi yang andal — jika satu chunk gagal, seluruh chunk harus dikirim ulang |
+| Mampu sinkronisasi dua perangkat agar tidak saling flood data dalam urutan salah | Koneksi lambat menyebabkan bottleneck karena koneksi direservasi terus-menerus            |
+| Melakukan banyak proses untuk menjamin reliability                               | Jauh lebih lambat dari UDP karena komputasi yang lebih berat                              |
 
 ### 2.3 TCP Headers
 
-| Header | Fungsi |
-|---|---|
-| **Source Port** | Port pengirim, dipilih secara acak dari range 0–65535 yang belum dipakai |
-| **Destination Port** | Port tujuan, tidak dipilih acak — mengikuti standar protokol (misal: port 80 untuk HTTP) |
-| **Source IP** | IP address perangkat pengirim |
-| **Destination IP** | IP address perangkat tujuan |
-| **Sequence Number** | Nomor acak yang diberikan ke potongan data pertama saat koneksi dimulai |
-| **Acknowledgement Number** | Sequence number + 1, digunakan untuk potongan data berikutnya |
-| **Checksum** | Kalkulasi matematika untuk memastikan integritas TCP — hasil berbeda berarti data corrupt |
-| **Data** | Tempat bytes file yang sedang dikirimkan disimpan |
-| **Flag** | Menentukan cara packet ditangani selama handshake (SYN, ACK, FIN, RST, dll) |
+| Header                     | Fungsi                                                                                    |
+| -------------------------- | ----------------------------------------------------------------------------------------- |
+| **Source Port**            | Port pengirim, dipilih secara acak dari range 0–65535 yang belum dipakai                  |
+| **Destination Port**       | Port tujuan, tidak dipilih acak — mengikuti standar protokol (misal: port 80 untuk HTTP)  |
+| **Source IP**              | IP address perangkat pengirim                                                             |
+| **Destination IP**         | IP address perangkat tujuan                                                               |
+| **Sequence Number**        | Nomor acak yang diberikan ke potongan data pertama saat koneksi dimulai                   |
+| **Acknowledgement Number** | Sequence number + 1, digunakan untuk potongan data berikutnya                             |
+| **Checksum**               | Kalkulasi matematika untuk memastikan integritas TCP — hasil berbeda berarti data corrupt |
+| **Data**                   | Tempat bytes file yang sedang dikirimkan disimpan                                         |
+| **Flag**                   | Menentukan cara packet ditangani selama handshake (SYN, ACK, FIN, RST, dll)               |
 
 ---
 
@@ -82,14 +80,14 @@ Informasi ditambahkan ke setiap layer saat packet melewatinya (encapsulation), d
 
 ### 3.2 Pesan-Pesan dalam Handshake
 
-| Step | Message | Pengirim | Keterangan |
-|---|---|---|---|
-| 1 | **SYN** | Client → Server | Memulai koneksi dan mensinkronisasi dua perangkat |
-| 2 | **SYN/ACK** | Server → Client | Server mengakui upaya sinkronisasi dari client |
-| 3 | **ACK** | Client → Server | Client mengakui balasan server — koneksi terbentuk |
-| 4 | **DATA** | Client → Server | Data aktual mulai dikirim |
-| 5 | **FIN** | Siapapun | Menutup koneksi secara bersih setelah selesai |
-| # | **RST** | Siapapun | Mengakhiri koneksi secara paksa — dipakai saat ada masalah serius (error, low resource, service tidak berfungsi) |
+| Step | Message     | Pengirim        | Keterangan                                                                                                       |
+| ---- | ----------- | --------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 1    | **SYN**     | Client → Server | Memulai koneksi dan mensinkronisasi dua perangkat                                                                |
+| 2    | **SYN/ACK** | Server → Client | Server mengakui upaya sinkronisasi dari client                                                                   |
+| 3    | **ACK**     | Client → Server | Client mengakui balasan server — koneksi terbentuk                                                               |
+| 4    | **DATA**    | Client → Server | Data aktual mulai dikirim                                                                                        |
+| 5    | **FIN**     | Siapapun        | Menutup koneksi secara bersih setelah selesai                                                                    |
+| #    | **RST**     | Siapapun        | Mengakhiri koneksi secara paksa — dipakai saat ada masalah serius (error, low resource, service tidak berfungsi) |
 
 Diagram alur normal:
 
@@ -112,11 +110,11 @@ Proses kesepakatan ISN dalam tiga langkah:
 
 Contoh urutan nomor:
 
-| Device | ISN | Final Number |
-|---|---|---|
-| Client (Sender) | 0 | 0 + 1 = 1 |
-| Client (Sender) | 1 | 1 + 1 = 2 |
-| Client (Sender) | 2 | 2 + 1 = 3 |
+| Device          | ISN | Final Number |
+| --------------- | --- | ------------ |
+| Client (Sender) | 0   | 0 + 1 = 1    |
+| Client (Sender) | 1   | 1 + 1 = 2    |
+| Client (Sender) | 2   | 2 + 1 = 3    |
 
 ### 3.4 Menutup Koneksi TCP
 
@@ -141,13 +139,13 @@ Stealth scan adalah teknik scanning port menggunakan **Nmap** yang tidak menyele
 
 ### 4.2 Perbandingan TCP Scan vs Stealth Scan
 
-| Aspek | `-sT` (TCP Connect Scan) | `-sS` (Stealth / Half-Open Scan) |
-|---|---|---|
-| Handshake | Penuh (SYN → SYN/ACK → ACK) | Setengah (SYN → SYN/ACK → RST) |
-| Koneksi terbentuk | Ya | Tidak |
-| Tercatat di log | Ya | Kemungkinan tidak |
-| Kecepatan | Lebih lambat | Lebih cepat |
-| Kemungkinan terdeteksi | Tinggi | Lebih rendah |
+| Aspek                  | `-sT` (TCP Connect Scan)    | `-sS` (Stealth / Half-Open Scan) |
+| ---------------------- | --------------------------- | -------------------------------- |
+| Handshake              | Penuh (SYN → SYN/ACK → ACK) | Setengah (SYN → SYN/ACK → RST)   |
+| Koneksi terbentuk      | Ya                          | Tidak                            |
+| Tercatat di log        | Ya                          | Kemungkinan tidak                |
+| Kecepatan              | Lebih lambat                | Lebih cepat                      |
+| Kemungkinan terdeteksi | Tinggi                      | Lebih rendah                     |
 
 Diagram stealth scan:
 
@@ -171,11 +169,11 @@ UDP cocok digunakan saat aplikasi dapat **mentoleransi kehilangan data**, sepert
 
 ### 5.2 Kelebihan dan Kekurangan UDP
 
-| Kelebihan | Kekurangan |
-|---|---|
-| Jauh lebih cepat dari TCP | Tidak peduli apakah data diterima atau tidak |
+| Kelebihan                                                      | Kekurangan                                                               |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Jauh lebih cepat dari TCP                                      | Tidak peduli apakah data diterima atau tidak                             |
 | Kontrol kecepatan kirim diserahkan ke aplikasi (user software) | Koneksi tidak stabil menghasilkan pengalaman yang sangat buruk bagi user |
-| Tidak mereservasi koneksi secara terus-menerus | Tidak ada safeguard seperti data integrity check |
+| Tidak mereservasi koneksi secara terus-menerus                 | Tidak ada safeguard seperti data integrity check                         |
 
 Tidak ada proses apapun dalam membangun koneksi — tidak ada perhatian terhadap apakah data diterima, dan tidak ada perlindungan seperti yang ditawarkan TCP.
 
@@ -183,14 +181,14 @@ Tidak ada proses apapun dalam membangun koneksi — tidak ada perhatian terhadap
 
 UDP packets lebih sederhana dari TCP dan memiliki lebih sedikit header. Beberapa header dibagi bersama dengan TCP:
 
-| Header | Fungsi |
-|---|---|
-| **Time to Live (TTL)** | Timer kedaluwarsa packet — mencegah packet menyumbat jaringan |
-| **Source Address** | IP pengirim, agar data tahu cara kembali |
-| **Destination Address** | IP tujuan, agar data tahu ke mana pergi |
-| **Source Port** | Port pengirim, dipilih secara acak dari 0–65535 |
-| **Destination Port** | Port tujuan, tidak dipilih acak (misal: port 80 untuk web server) |
-| **Data** | Bytes file yang sedang dikirimkan |
+| Header                  | Fungsi                                                            |
+| ----------------------- | ----------------------------------------------------------------- |
+| **Time to Live (TTL)**  | Timer kedaluwarsa packet — mencegah packet menyumbat jaringan     |
+| **Source Address**      | IP pengirim, agar data tahu cara kembali                          |
+| **Destination Address** | IP tujuan, agar data tahu ke mana pergi                           |
+| **Source Port**         | Port pengirim, dipilih secara acak dari 0–65535                   |
+| **Destination Port**    | Port tujuan, tidak dipilih acak (misal: port 80 untuk web server) |
+| **Data**                | Bytes file yang sedang dikirimkan                                 |
 
 ### 5.4 Alur Koneksi UDP
 
@@ -207,16 +205,16 @@ Bob  ←─── RESPONSE ──────────  Alice     tunggu konf
 
 ## 6. Perbandingan TCP vs UDP
 
-| Aspek | TCP | UDP |
-|---|---|---|
-| Jenis | Connection-based | Stateless |
-| Three-Way Handshake | Ada | Tidak ada |
-| Jaminan data diterima | Ya | Tidak |
-| Acknowledgement | Ada | Tidak ada |
-| Integritas data | Ada (checksum) | Tidak ada |
-| Kecepatan | Lambat | Cepat |
-| Reservasi resource | Ya | Tidak |
-| Cocok untuk | File transfer, web browsing | Video streaming, voice chat, gaming |
+| Aspek                 | TCP                         | UDP                                 |
+| --------------------- | --------------------------- | ----------------------------------- |
+| Jenis                 | Connection-based            | Stateless                           |
+| Three-Way Handshake   | Ada                         | Tidak ada                           |
+| Jaminan data diterima | Ya                          | Tidak                               |
+| Acknowledgement       | Ada                         | Tidak ada                           |
+| Integritas data       | Ada (checksum)              | Tidak ada                           |
+| Kecepatan             | Lambat                      | Cepat                               |
+| Reservasi resource    | Ya                          | Tidak                               |
+| Cocok untuk           | File transfer, web browsing | Video streaming, voice chat, gaming |
 
 ---
 
@@ -236,14 +234,14 @@ Port dalam range **0 hingga 1024** disebut **common ports** (port umum/standar).
 
 ### 7.3 Common Ports yang Wajib Dihapal
 
-| Port | Protokol | Kepanjangan | Fungsi |
-|---|---|---|---|
-| 21 | **FTP** | File Transfer Protocol | Transfer file dari/ke server dalam model client-server |
-| 22 | **SSH** | Secure Shell | Login aman ke sistem via antarmuka teks (text-based) |
-| 80 | **HTTP** | HyperText Transfer Protocol | Menggerakkan World Wide Web — download teks, gambar, video |
-| 443 | **HTTPS** | HTTP Secure | Sama seperti HTTP tapi terenkripsi |
-| 445 | **SMB** | Server Message Block | Transfer file dan berbagi perangkat (misal: printer) di jaringan |
-| 3389 | **RDP** | Remote Desktop Protocol | Login ke sistem via antarmuka desktop visual (berbeda dari SSH yang berbasis teks) |
+| Port | Protokol  | Kepanjangan                 | Fungsi                                                                             |
+| ---- | --------- | --------------------------- | ---------------------------------------------------------------------------------- |
+| 21   | **FTP**   | File Transfer Protocol      | Transfer file dari/ke server dalam model client-server                             |
+| 22   | **SSH**   | Secure Shell                | Login aman ke sistem via antarmuka teks (text-based)                               |
+| 80   | **HTTP**  | HyperText Transfer Protocol | Menggerakkan World Wide Web — download teks, gambar, video                         |
+| 443  | **HTTPS** | HTTP Secure                 | Sama seperti HTTP tapi terenkripsi                                                 |
+| 445  | **SMB**   | Server Message Block        | Transfer file dan berbagi perangkat (misal: printer) di jaringan                   |
+| 3389 | **RDP**   | Remote Desktop Protocol     | Login ke sistem via antarmuka desktop visual (berbeda dari SSH yang berbasis teks) |
 
 ### 7.4 Catatan Penting soal Standar Port
 
